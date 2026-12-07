@@ -3,15 +3,16 @@ import java.util.*;
 class Solution {
     public int[] solution(String s) {
         int[] answer = new int[s.length()];
-        int[] strArr = new int[26];
-        Arrays.fill(strArr, -1);
+        
+        Map<Character, Integer> map = new HashMap<>();
         for(int i=0; i<s.length(); i++) {
-            if(strArr[s.charAt(i)-'a'] == -1) {
-                answer[i] = -1;
+            char c = s.charAt(i);
+            if(map.containsKey(c)) {
+                answer[i] = i - map.get(c);
             } else {
-                answer[i] = i - strArr[s.charAt(i) - 'a'];
+                answer[i] = -1;
             }
-            strArr[s.charAt(i)-'a'] = i;
+            map.put(c, i);
         }
         
         return answer;
