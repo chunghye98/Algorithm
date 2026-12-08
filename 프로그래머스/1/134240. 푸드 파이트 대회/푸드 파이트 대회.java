@@ -1,17 +1,12 @@
-import java.util.*;
-
 class Solution {
-    public String solution(int[] food) {
-        String answer = "";
-        
+    public String solution(int[] food) {        
+        StringBuilder sb = new StringBuilder();
         for(int i=1; i<food.length; i++) {
-            int mid = answer.length() / 2;
-            int num = food[i] - food[i] % 2;
-            answer = answer.substring(0, mid) + String.valueOf(i).repeat(num) + answer.substring(mid);
+            for(int j=0; j<food[i] / 2; j++) {
+                sb.append(i);
+            }
         }
-        int mid = answer.length() / 2;
-        answer = answer.substring(0, mid) + 0 + answer.substring(mid);
         
-        return answer;
+        return sb.toString() + "0" + sb.reverse().toString();
     }
 }
