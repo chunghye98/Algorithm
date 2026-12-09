@@ -26,8 +26,9 @@ class Solution {
         long num = 0;
         for(int time : times) {
             num += mid / time;
+            if(num >= n) return true;
         }
         
-        return num >= n;
+        return false;
     }
 }
